@@ -47,11 +47,11 @@ public class ProductConroller {
     }
 
 
-    @GetMapping("/edit/{id}")
+    /*@GetMapping("/edit/{id}")
     public String edit(@PathVariable Long id, Model model){
         Product product = productService.findById(id);
         model.addAttribute("product",product);
         return "form-product";
-    }
+    }*/
 
 }

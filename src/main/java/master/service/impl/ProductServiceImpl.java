@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -16,13 +17,13 @@ public class ProductServiceImpl implements ProductService {
     private ProductRepository repository ;
 
     @Override
-    public void save(Product product) {
+    public Product save(Product product) {
         //METIER
        /* if(product.getLibelle().contains("a")){
             throw new Exception("")
         }*/
 
-        repository.save(product);
+       return  repository.save(product);
     }
 
     @Override
@@ -31,12 +32,12 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Product findById(Long id) {
+    public Optional<Product> findById(Long id) {
         return repository.findById(id);
     }
 
     @Override
     public void delete(Long id) {
-        repository.delete(id);
+        repository.deleteById(id);
     }
 }

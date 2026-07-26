@@ -5,14 +5,15 @@ package master.service;
 import master.entity.Product;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductService {
 
-    void save(Product product);
+    Product save(Product product);
 
     List<Product> findAll();
 
-    Product findById(Long id);
+    Optional<Product> findById(Long id);
 
     void delete(Long id);
 }

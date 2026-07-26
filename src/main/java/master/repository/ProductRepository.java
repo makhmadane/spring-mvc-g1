@@ -1,15 +1,13 @@
 package master.repository;
 
 import master.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ProductRepository {
-    void save(Product product);
 
-    List<Product> findAll();
+public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    Product findById(Long id);
-
-    void delete(Long id);
+      List<Product> findByPrixGreaterThan(double prix);
+      List<Product> findByPrixGreaterThanAndLibelleContaining(double prix, String chaine);
 }
